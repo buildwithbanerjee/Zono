@@ -1,0 +1,9 @@
+{
+  "name": "zono-language",
+  "version": "0.1.0-dev.1",
+  "private": false,
+  "type": "module",
+  "description": "An educational programming language focused on readable code and observable execution.",
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test", "lex": "node src/cli.js" }
+}
