@@ -199,7 +199,11 @@ export class Parser {
     return this.node("WhileStatement", { test, body }, start);
   }
 
-  parseBlock(start = this.previous) {
+  parseBlock(start = null) {
+    if (start === null) {
+      this.expect("{", "Expected '{' to start block");
+      start = this.previous;
+    }
     const body = [];
     while (!this.check("}") && !this.isAtEnd()) {
       const before = this.current;
@@ -289,14 +293,16 @@ export class Parser {
 
   parsePrimary() {
     const token = this.peek();
-    if (this.match("INTEGER")) {
+    if (token.type === "INTEGER") {
+      this.advance();
       return this.node("IntegerLiteral", { value: Number(token.value), raw: token.value }, token);
     }
-    if (this.match("FLOAT")) {
+    if (token.type === "FLOAT") {
+      this.advance();
       return this.node("FloatLiteral", { value: Number(token.value), raw: token.value }, token);
     }
-    if (this.match("STRING")) return this.node("StringLiteral", { value: token.value }, token);
-    if (this.match("CHAR")) return this.node("CharLiteral", { value: token.value }, token);
+    if (token.type === "STRING") { this.advance(); return this.node("StringLiteral", { value: token.value }, token); }
+    if (token.type === "CHAR") { this.advance(); return this.node("CharLiteral", { value: token.value }, token); }
     if (this.match("true", "false")) {
       return this.node("BooleanLiteral", { value: token.value === "true" }, token);
     }
