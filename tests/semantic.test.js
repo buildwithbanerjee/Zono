@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { parse } from "../src/parser.js";
-import { analyze, SemanticAnalyzer } from "../src/semantic.js";
+import { analyze, analyzeSource, SemanticAnalyzer } from "../src/semantic.js";
 
 const check = source => analyze(parse(source));
 
@@ -92,4 +92,9 @@ test("reports unknown type names", () => {
 
 test("analyzer rejects non-program input", () => {
   assert.throws(() => new SemanticAnalyzer().analyze({ type: "Nope" }), /requires a Program AST/);
+});
+
+test("analyzeSource runs the complete front-end pipeline", () => {
+  const result = analyzeSource("fn main() { let ready = true\nif ready { print(1) } }");
+  assert.equal(result.valid, true);
 });
