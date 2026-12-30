@@ -307,7 +307,7 @@ export class Parser {
     if (this.match("true", "false")) {
       return this.node("BooleanLiteral", { value: token.value === "true" }, token);
     }
-    if (this.match("IDENTIFIER")) return this.node("Identifier", { name: token.value }, token);
+    if (token.type === "IDENTIFIER") { this.advance(); return this.node("Identifier", { name: token.value }, token); }
     if (this.match("(")) {
       const expression = this.parseExpression();
       this.expect(")", "Expected ')' after expression");
