@@ -15,7 +15,7 @@ Zono is in early development. No stable release is available yet.
 
 - [x] Initial repository structure
 - [x] Lexer foundation
-- [ ] Parser and abstract syntax tree
+- [x] Initial parser and abstract syntax tree (under active testing)
 - [ ] Semantic analysis and type checking
 - [ ] Bytecode format and compiler
 - [ ] Virtual machine
@@ -28,6 +28,7 @@ Requirements: Node.js 20 or later.
 
     npm test
     npm run lex -- examples/hello.zno
+    npm run parse -- examples/hello.zno
 
 ## Example
 
@@ -49,9 +50,10 @@ This is a design example. Not every construct is implemented yet.
 
 ## Layout
 
-- src/: language implementation
+- src/: language implementation (`lexer.js`, `parser.js`, and CLI tools)
+- tests/: lexer and parser regression tests
 - tests/: automated tests
-- spec/: language design notes
+- spec/: lexical and syntax grammar drafts
 - examples/: example Zono programs
 
 ## Contributing
