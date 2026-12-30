@@ -5,6 +5,8 @@
  * infers local types, and reports diagnostics without executing source code.
  */
 
+import { parse } from "./parser.js";
+
 const BUILTINS = new Map([
   ["print", { parameters: ["Any"], returnType: "Unit", variadic: true }],
   ["println", { parameters: ["Any"], returnType: "Unit", variadic: true }]
@@ -434,6 +436,5 @@ export function analyze(program) {
 }
 
 export function analyzeSource(source) {
-  // Kept separate from parse to make each compiler stage independently testable.
-  return analyze(source);
+  return analyze(parse(source));
 }
