@@ -93,6 +93,7 @@ export class Parser {
       const before = this.current;
       body.push(this.parseDeclarationOrStatement());
       if (this.current === before) throw this.error("Parser made no progress");
+      this.consumeStatementEnd();
     }
     return this.node("Program", { body }, start);
   }
